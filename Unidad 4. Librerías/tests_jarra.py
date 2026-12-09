@@ -16,9 +16,13 @@ def test_constructor_jarra_contenido_superior_a_capacidad():
     contenido_esperado = 1000
     assert contenido_real == contenido_esperado
 
-def test_constructor_jarra_capacidad_cero():
-    with pytest.raises(ValueError):
-        jarra = Jarra(0)
+@pytest.mark.parametrize("capacidad, contenido, excepcion_esperada, mensaje_esperado", [
+    (0,100,ValueError, "La capacidad debe ser superior a 0"),
+    (100,-1,ValueError, "El contenido debe ser igual o superior a 0")
+])
+def test_constructor_jarra_error(capacidad, contenido, excepcion_esperada, mensaje_esperado):
+    with pytest.raises(excepcion_esperada, match=mensaje_esperado):
+        Jarra(capacidad, contenido)
 
 """
 Aqui lo ideal seria probar siempre tres jarras: una llena, 
