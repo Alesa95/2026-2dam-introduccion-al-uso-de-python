@@ -86,7 +86,11 @@ class Jarra:
         return f"Capacidad: {self.capacidad} | Contenido: {self.contenido}"
 
 class CuentaBancaria:
-    def __init__ (self, titular, saldo = 0):
+    def __init__ (self, titular, saldo = 0.0):
+        if not isinstance(titular, str):
+            raise TypeError("El titular debe ser un string")
+        if not isinstance(saldo, float):
+            raise TypeError("El saldo debe ser un float")
         if saldo < 0:
             raise ValueError("El saldo debe ser igual o superior a cero")
         self.titular = titular
