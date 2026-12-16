@@ -1,3 +1,41 @@
+NVDA = 156.20
+SONY = 24.16
+BMW = 58.12
+EURO_DOLAR = 1.1
+EURO_LIBRA = 0.83
+
+def convertir_acciones(compania, acciones, moneda):
+    if not isinstance(compania, str):
+        raise TypeError("La compania debe ser un string")
+    if not isinstance(acciones, int) or isinstance(acciones, bool):
+        raise TypeError("Las acciones deben ser un entero")
+    if not isinstance(moneda, str):
+        raise TypeError("La moneda debe ser un string")
+
+    moneda = moneda.upper()
+    compania = compania.upper()
+    resultado = 0
+
+    if compania == "NVDA":
+        resultado = acciones * NVDA
+    elif compania == "SONY":
+        resultado = acciones * SONY
+    elif compania == "BMW":
+        resultado = acciones * BMW
+    else:
+        raise ValueError("Compañia no valida")
+
+    if moneda == "EURO":
+        pass
+    elif moneda == "DOLAR":
+        resultado = resultado * EURO_DOLAR
+    elif moneda == "LIBRA":
+        resultado = resultado * EURO_LIBRA
+    else:
+        raise ValueError("Moneda no valida")
+
+    return round(resultado,2)
+
 def sumatorio(n : int) -> int:
     if not isinstance(n, int) or isinstance(n, bool):
         raise TypeError("Solo se aceptan enteros")
